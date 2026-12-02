@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - Pass the callback signature `ss4` and its key id `ss4_kid` to webtopay/libwebtopay
 - Allow webtopay/libwebtopay 4.x
+- Require webtopay/libwebtopay 3.1.2 or newer on 3.x: older 3.1 releases do not check ss3
 
 ## 0.2.3 - 2024-11-21
 
