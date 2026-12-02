@@ -8,6 +8,7 @@ use Mockery as m;
 use Paysera\CheckoutSdk\CheckoutFacadeFactory;
 use Paysera\CheckoutSdk\Entity\Request\PaymentCallbackValidationRequest;
 use Paysera\CheckoutSdk\Exception\ProviderException;
+use RuntimeException;
 use WebToPay_Sign_SS4SignChecker;
 use WebToPay_WebClient;
 
@@ -52,11 +53,14 @@ class CallbackSignatureTest extends AbstractCase
         ]);
         $data = $this->encodeCallbackData();
 
-        $this->expectException(ProviderException::class);
-
-        (new CheckoutFacadeFactory())->create()->getPaymentCallbackValidatedData(
-            $this->createRequest($data)->setSs3($this->sign($data, $legacyKey, OPENSSL_ALGO_SHA256))
-        );
+        try {
+            (new CheckoutFacadeFactory())->create()->getPaymentCallbackValidatedData(
+                $this->createRequest($data)->setSs3($this->sign($data, $legacyKey, OPENSSL_ALGO_SHA256))
+            );
+            $this->fail('A callback without ss4 was accepted');
+        } catch (ProviderException $exception) {
+            $this->assertStringContainsString('ss4 and ss4_kid are required', $exception->getPrevious()->getMessage());
+        }
     }
 
     public function testLegacySs3StillVerifiesWhenNoKeyIsPublished(): void
@@ -92,7 +96,13 @@ class CallbackSignatureTest extends AbstractCase
     {
         m::mock('overload:' . WebToPay_WebClient::class)
             ->shouldReceive('get')
-            ->andReturnUsing(static fn (string $url): string => $responsesByUrl[$url] ?? '');
+            ->andReturnUsing(static function (string $url) use ($responsesByUrl): string {
+                if (!isset($responsesByUrl[$url])) {
+                    throw new RuntimeException('Unexpected URL ' . $url);
+                }
+
+                return $responsesByUrl[$url];
+            });
     }
 
     private function createRequest(string $data): PaymentCallbackValidationRequest
