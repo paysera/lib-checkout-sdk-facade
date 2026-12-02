@@ -27,7 +27,9 @@ $paymentValidationRequest = new PaymentCallbackValidationRequest(
 );
 $paymentValidationRequest->setSs1($data['payment_request_ss1'])
     ->setSs2($data['payment_request_ss2'])
-    ->setSs3($data['payment_request_ss3']);
+    ->setSs3($data['payment_request_ss3'])
+    ->setSs4($data['payment_request_ss4'])
+    ->setSs4Kid($data['payment_request_ss4_kid']);
 
 $response = $checkoutFacade->getPaymentCallbackValidatedData($paymentValidationRequest);
 $isPaid = $checkoutFacade->isMerchantOrderPaid($response, $merchantOrder);
