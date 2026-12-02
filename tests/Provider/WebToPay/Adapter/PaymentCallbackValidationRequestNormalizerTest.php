@@ -29,6 +29,8 @@ class PaymentCallbackValidationRequestNormalizerTest extends AbstractCase
                 'ss1' => 'ss1',
                 'ss2' => 'ss2',
                 'ss3' => 'ss3',
+                'ss4' => 'ss4',
+                'ss4_kid' => 'kid',
             ],
             $data
         );
@@ -38,7 +40,9 @@ class PaymentCallbackValidationRequestNormalizerTest extends AbstractCase
     {
         $request = $this->getRequest()
             ->setSs2(null)
-            ->setSs3(null);
+            ->setSs3(null)
+            ->setSs4(null)
+            ->setSs4Kid(null);
 
         $data = $this->normalizer->normalize($request);
 
@@ -57,6 +61,8 @@ class PaymentCallbackValidationRequestNormalizerTest extends AbstractCase
 
         return $request->setSs1('ss1')
             ->setSs2('ss2')
-            ->setSs3('ss3');
+            ->setSs3('ss3')
+            ->setSs4('ss4')
+            ->setSs4Kid('kid');
     }
 }

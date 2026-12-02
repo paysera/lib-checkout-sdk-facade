@@ -41,6 +41,10 @@ class PaymentCallbackValidationRequest implements RequestInterface
      */
     private ?string $ss3;
 
+    private ?string $ss4;
+
+    private ?string $ss4Kid;
+
     public function __construct(
         int $projectId,
         string $projectPassword,
@@ -52,6 +56,8 @@ class PaymentCallbackValidationRequest implements RequestInterface
         $this->ss1 = null;
         $this->ss2 = null;
         $this->ss3 = null;
+        $this->ss4 = null;
+        $this->ss4Kid = null;
     }
 
     public function getProjectId(): int
@@ -101,6 +107,30 @@ class PaymentCallbackValidationRequest implements RequestInterface
     public function setSs3(?string $ss3): self
     {
         $this->ss3 = $ss3;
+
+        return $this;
+    }
+
+    public function getSs4(): ?string
+    {
+        return $this->ss4;
+    }
+
+    public function setSs4(?string $ss4): self
+    {
+        $this->ss4 = $ss4;
+
+        return $this;
+    }
+
+    public function getSs4Kid(): ?string
+    {
+        return $this->ss4Kid;
+    }
+
+    public function setSs4Kid(?string $ss4Kid): self
+    {
+        $this->ss4Kid = $ss4Kid;
 
         return $this;
     }
