@@ -103,7 +103,8 @@ class WebToPayProvider implements ProviderInterface
             $response = WebToPay::validateAndParseData(
                 $validatePaymentData,
                 $request->getProjectId(),
-                $request->getProjectPassword()
+                $request->getProjectPassword(),
+                $request->getProjectPassword() === ''
             );
 
             return $this->paymentValidationResponseNormalizer->denormalize($response);
