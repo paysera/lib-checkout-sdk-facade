@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## 0.2.8 - 2026-12-27
+
+- Pass the callback signature `ss4` and its key id `ss4_kid` to webtopay/libwebtopay
+- Allow webtopay/libwebtopay 4.x
+- Require webtopay/libwebtopay 3.1.2 or newer on 3.x: older 3.1 releases do not check ss3
+- With webtopay/libwebtopay 4.x, call setSs4() and setSs4Kid(): the library refuses a signed callback without ss4
+
 ## 0.2.7 - 2026-11-27
 
 - Added PHP 8.4 and PHP 8.5 support: `Container::set()` and `Collection::get()` parameters are now explicitly nullable, which removes the deprecation notices

@@ -42,7 +42,7 @@ class CallbackSignatureTest extends AbstractCase
         );
     }
 
-    public function testCallbackWithoutSs4IsRefusedOnceAKeyIsPublished(): void
+    public function testCallbackWithoutSs4IsRefused(): void
     {
         $this->requireLibraryWithSs4();
         $key = $this->createKey(3072);
@@ -59,17 +59,17 @@ class CallbackSignatureTest extends AbstractCase
             );
             $this->fail('A callback without ss4 was accepted');
         } catch (ProviderException $exception) {
-            $this->assertStringContainsString('ss4 and ss4_kid are required', $exception->getPrevious()->getMessage());
+            $this->assertStringContainsString('ss4', $exception->getPrevious()->getMessage());
         }
     }
 
-    public function testLegacySs3StillVerifiesWhenNoKeyIsPublished(): void
+    public function testLegacySs3StillVerifiesOnLibraryWithoutSs4(): void
     {
+        if (class_exists(WebToPay_Sign_SS4SignChecker::class)) {
+            $this->markTestSkipped('webtopay/libwebtopay 4.0.0 or newer accepts only ss4');
+        }
         $legacyKey = $this->createKey(2048);
-        $this->serveUrls([
-            self::KEY_LIST_URL => '{"keys":[]}',
-            self::PUBLIC_KEY_URL => $this->publicKey($legacyKey),
-        ]);
+        $this->serveUrls([self::PUBLIC_KEY_URL => $this->publicKey($legacyKey)]);
         $data = $this->encodeCallbackData();
 
         $response = (new CheckoutFacadeFactory())->create()->getPaymentCallbackValidatedData(
@@ -95,7 +95,7 @@ class CallbackSignatureTest extends AbstractCase
     private function serveUrls(array $responsesByUrl): void
     {
         m::mock('overload:' . WebToPay_WebClient::class)
-            ->shouldReceive('get')
+            ->shouldReceive('get', 'getKeyMaterial')
             ->andReturnUsing(static function (string $url) use ($responsesByUrl): string {
                 if (!isset($responsesByUrl[$url])) {
                     throw new RuntimeException('Unexpected URL ' . $url);
