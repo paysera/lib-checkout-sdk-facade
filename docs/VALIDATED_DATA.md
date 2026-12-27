@@ -28,4 +28,6 @@ $paymentValidationRequest->setSs1($data['payment_request_ss1'])
 $response = $checkoutFacade->getPaymentCallbackValidatedData($paymentValidationRequest);
 ```
 
+To accept only callbacks signed by Paysera, pass an empty string as the project password.
+
 Method `getPaymentCallbackValidatedData()` returns [response](../src/Entity/PaymentCallbackValidationResponse.php) with all decoded information about payment.

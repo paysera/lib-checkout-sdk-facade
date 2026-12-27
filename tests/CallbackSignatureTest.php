@@ -95,7 +95,7 @@ class CallbackSignatureTest extends AbstractCase
     private function serveUrls(array $responsesByUrl): void
     {
         m::mock('overload:' . WebToPay_WebClient::class)
-            ->shouldReceive('get')
+            ->shouldReceive('get', 'getKeyMaterial')
             ->andReturnUsing(static function (string $url) use ($responsesByUrl): string {
                 if (!isset($responsesByUrl[$url])) {
                     throw new RuntimeException('Unexpected URL ' . $url);

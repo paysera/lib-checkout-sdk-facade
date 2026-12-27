@@ -125,16 +125,20 @@ class WebToPayProviderTest extends AbstractCase
         $this->assertEquals('test_data', $response->getData());
     }
 
-    public function testGetPaymentCallbackValidatedData(): void
+    /**
+     * @dataProvider projectPasswordDataProvider
+     */
+    public function testGetPaymentCallbackValidatedData(string $projectPassword, bool $expectedSignedOnly): void
     {
-        [$validationRequest, $providerData] = $this->getPaymentValidationRequestAndProviderData();
+        [$validationRequest, $providerData] = $this->getPaymentValidationRequestAndProviderData($projectPassword);
 
         m::mock('overload:'. WebToPay::class)
             ->expects()
             ->validateAndParseData(
                 $providerData,
                 $validationRequest->getProjectId(),
-                $validationRequest->getProjectPassword()
+                $validationRequest->getProjectPassword(),
+                $expectedSignedOnly
             )
             ->andReturn(['some data here...']);
 
@@ -150,6 +154,17 @@ class WebToPayProviderTest extends AbstractCase
             $validateResponse,
             'The provider must return validation response.'
         );
+    }
+
+    /**
+     * @return array<string, array{0: string, 1: bool}>
+     */
+    public function projectPasswordDataProvider(): array
+    {
+        return [
+            'with a project password' => ['pass', false],
+            'without a project password' => ['', true],
+        ];
     }
 
     public function testGetPaymentRedirectProviderExceptions(): void
@@ -272,11 +287,11 @@ class WebToPayProviderTest extends AbstractCase
     /**
      * @return array{0: PaymentCallbackValidationRequest, 1: array}
      */
-    protected function getPaymentValidationRequestAndProviderData(): array
+    protected function getPaymentValidationRequestAndProviderData(string $projectPassword): array
     {
         $validationRequest = (new PaymentCallbackValidationRequest(
             1,
-            'pass',
+            $projectPassword,
             'test data'
         ))
             ->setSs1('test ss1')

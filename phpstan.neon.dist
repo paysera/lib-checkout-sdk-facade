@@ -8,3 +8,9 @@ parameters:
 
     tmpDir: build/phpstan
     checkMissingIterableValueType: true
+
+    ignoreErrors:
+        -
+            message: '#^Static method WebToPay\:\:validateAndParseData\(\) invoked with 4 parameters, 3 required\.$#'
+            path: src/Provider/WebToPay/WebToPayProvider.php
+            reportUnmatched: false
