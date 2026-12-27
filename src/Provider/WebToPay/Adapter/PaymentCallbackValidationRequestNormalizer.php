@@ -15,6 +15,8 @@ class PaymentCallbackValidationRequestNormalizer
             'ss1' => $request->getSs1(),
             'ss2' => $request->getSs2(),
             'ss3' => $request->getSs3(),
+            'ss4' => $request->getSs4(),
+            'ss4_kid' => $request->getSs4Kid(),
         ];
 
         return array_filter($validatePaymentData, static fn ($value) => $value !== null);
